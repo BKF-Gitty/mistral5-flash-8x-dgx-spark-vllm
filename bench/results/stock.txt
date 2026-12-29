@@ -1,0 +1,85 @@
+== stock  2026-12-29
+== decode
+prose        prompt=    31 out= 500 ttft=  0.47s decode= 38.7 tok/s
+prose        prompt=    31 out= 500 ttft=  0.48s decode= 34.7 tok/s
+prose        prompt=    31 out= 500 ttft=  0.45s decode= 36.2 tok/s
+prose        MEDIAN decode= 36.2 tok/s over 3 runs (min 34.7, max 38.7)
+arabic       prompt=    41 out= 500 ttft=  0.56s decode= 34.4 tok/s
+arabic       prompt=    41 out= 500 ttft=  0.48s decode= 34.7 tok/s
+arabic       prompt=    41 out= 500 ttft=  0.51s decode= 33.9 tok/s
+arabic       MEDIAN decode= 34.4 tok/s over 3 runs (min 33.9, max 34.7)
+doc-extract  prompt=  3993 out= 500 ttft=  3.23s decode= 43.3 tok/s
+doc-extract  prompt=  3993 out= 500 ttft=  0.61s decode= 42.1 tok/s
+doc-extract  prompt=  3993 out= 500 ttft=  0.59s decode= 41.5 tok/s
+doc-extract  MEDIAN decode= 42.1 tok/s over 3 runs (min 41.5, max 43.3)
+doc-json     prompt=  4004 out= 498 ttft=  0.62s decode= 45.7 tok/s
+doc-json     prompt=  4004 out= 500 ttft=  0.60s decode= 42.3 tok/s
+doc-json     prompt=  4004 out= 500 ttft=  0.60s decode= 40.7 tok/s
+doc-json     MEDIAN decode= 42.3 tok/s over 3 runs (min 40.7, max 45.7)
+== new text
+en                    20 prompts   2589 rounds | tokens/round   2.31 [2.25, 2.37] | ms/round  67.17 [67.09, 67.26] | tok/s  34.38 [33.54, 35.32]
+en answer only         8 prompts    294 rounds | tokens/round   2.39 [2.28, 2.53] | ms/round  67.34 [67.13, 67.55] | tok/s  35.51 [33.98, 37.45]
+ar                    20 prompts   2637 rounds | tokens/round   2.27 [2.20, 2.34] | ms/round  66.87 [66.77, 66.97] | tok/s  33.91 [32.90, 35.01]
+ar answer only         2 prompts     52 rounds | tokens/round   2.37 [2.32, 2.41] | ms/round  66.17 [65.66, 66.64] | tok/s  35.75 [35.34, 36.12]
+all                   40 prompts   5226 rounds | tokens/round   2.29 [2.24, 2.34] | ms/round  67.02 [66.94, 67.10] | tok/s  34.15 [33.45, 34.87]
+== edits
+contract, one figure         354 tokens    57.4 tok/s  wrong words 0
+contract, one name           357 tokens    56.5 tok/s  wrong words 0
+contract, one clause out      59 tokens    58.0 tok/s  wrong words 0
+Arabic, one figure           204 tokens    57.4 tok/s  wrong words 0
+code, one rename             548 tokens    58.6 tok/s  wrong words 0
+new, letter                  329 tokens    55.3 tok/s
+new, Arabic memo             537 tokens    54.2 tok/s
+contract, one figure         357 tokens    57.6 tok/s  wrong words 0
+contract, one name           357 tokens    56.2 tok/s  wrong words 0
+contract, one clause out      59 tokens    57.5 tok/s  wrong words 0
+Arabic, one figure           204 tokens    57.1 tok/s  wrong words 0
+code, one rename             548 tokens    58.3 tok/s  wrong words 0
+new, letter                  320 tokens    44.7 tok/s
+new, Arabic memo             455 tokens    56.5 tok/s
+== tool calls
+0 values differ {"sheet": "Sheet 0", "rows": ["669.83", {"floor8": {"area4": 380923, "الدور8": "rent الإيجار budget", "area1": 784591, "budget3": 747838}, "المساحة7": 209775, "tower9": ["المساحة المساحة"]}, {"tenant2": {"الدور5": 816940}, "الإيجار9": {"phase6": "rent unit", "note8": "tenant", "phase8": 624120}}, {" WANT {"sheet": "Sheet 0", "rows": [669.83, {"floor8": {"area4": 380923, "الدور8": "rent الإيجار budget", "area1": 784591, "budget3": 747838}, "المساحة7": 209775, "tower9": ["المساحة المساحة"]}, {"tenant2": {"الدور5": 816940}, "الإيجار9": {"phase6": "rent unit", "note8": "tenant", "phase8": 624120}}
+4 values differ {"sheet": "Sheet 4", "rows": [[[809183, true, 62715, 748768], true, false, {"المساحة1": 26994, "area3": 536625}], [{"floor8": "المالك", "tenant9": 937703, "tower7": 464618, "tower3": 847130}, [245539, 179501, 771262]], {"area9": [], "note6": {"الدور7": false, "phase4": "الإيجار phase note floor", "b WANT {"sheet": "Sheet 4", "rows": [[[809183, true, 62715, 748768], true, false, {"المساحة1": 26994, "area3": 536625}], [{"floor8": "المالك", "tenant9": 937703, "tower7": 464618, "tower3": 847130}, [245539, 179501, 771262]], {"area9": [], "note6": {"الدور7": false, "phase4": "الإيجار phase note floo
+8 values differ {"cell": "B8", "value": "962.3"} WANT {"cell": "B8", "value": 962.3}
+12 values differ {"sheet": "Sheet 12", "rows": [[[267846, 451619, 207032, 460645]], [[], ["المساحة unit المالك area "], {"المالك9": "الدور المالك owner tenant", "rent2": 1012, "المالك5": "owner", "tower4": 174.29}], "218.93", "61.74", {"owner9": null, "الدور6": [98312, 688247, 159032, 53380]}]} WANT {"sheet": "Sheet 12", "rows": [[[267846, 451619, 207032, 460645]], [[], ["المساحة unit المالك area"], {"المالك9": "الدور المالك owner tenant", "rent2": 1012, "المالك5": "owner", "tower4": 174.29}], 218.93, 61.74, {"owner9": null, "الدور6": [98312, 688247, 159032, 53380]}]}
+13 values differ {"name": "record 13", "data": ["المساحة المالك المساحة\", 864.95, {\"phase1\": [{\"floor8\": 72186, \"rent5\": 785815, \"الدور3\": 369718}, [154219]]}]}."]} WANT {"name": "record 13", "data": ["المساحة المالك المساحة", 864.95, {"phase1": [{"floor8": 72186, "rent5": 785815, "الدور3": 369718}, [154219]]}]}
+16 values differ {"sheet": "Sheet 16", "rows": [[[690467, 364479, "budget", 797743], [178703, 188073, 279765, 378116], [252008, 851109]], {"الدور8": {"tenant6": 800900, "owner3": 368252}}, "376.46", "null", "437.79"]} WANT {"sheet": "Sheet 16", "rows": [[[690467, 364479, "budget", 797743], [178703, 188073, 279765, 378116], [252008, 851109]], {"الدور8": {"tenant6": 800900, "owner3": 368252}}, 376.46, null, 437.79]}
+24 values differ {"sheet": "Sheet 24", "rows": ["483.5", [{"الإيجار6": 99682, "المساحة3": 102.29, "area7": 769473}, [946991, 35875], "floor", ["unit", "area area"]], "area المالك floor", {"budget9": {"الإيجار1": "rent", "الإيجار3": "budget note area", "owner7": 69332, "المالك7": null}}, ["area"]]} WANT {"sheet": "Sheet 24", "rows": [483.5, [{"الإيجار6": 99682, "المساحة3": 102.29, "area7": 769473}, [946991, 35875], "floor", ["unit", "area area"]], "area المالك floor", {"budget9": {"الإيجار1": "rent", "الإيجار3": "budget note area", "owner7": 69332, "المالك7": null}}, ["area"]]}
+32 values differ {"cell": "B32", "value": "null"} WANT {"cell": "B32", "value": null}
+36 values differ {"sheet": "Sheet 36", "rows": [[], "39240", {"area1": [595.7, 500686, 962942, 954917], "الدور3": true, "area5": 220294, "المالك5": [966896, 187979]}, {"unit9": null, "الإيجار3": "floor area unit unit", "المساحة9": 260513}, "278266"]} WANT {"sheet": "Sheet 36", "rows": [[], 39240, {"area1": [595.7, 500686, 962942, 954917], "الدور3": true, "area5": 220294, "المالك5": [966896, 187979]}, {"unit9": null, "الإيجار3": "floor area unit unit", "المساحة9": 260513}, 278266]}
+40 values differ {"sheet": "Sheet 40", "rows": [[710011, [277491, 319619], 832417, 605.52], "394665", "252809", [{"المالك7": 606637}, [591879, 688066, 673938], ["note tenant tower", 363597, "المساحة budget note المساحة"], [96653, 59041]], "497.35"]} WANT {"sheet": "Sheet 40", "rows": [[710011, [277491, 319619], 832417, 605.52], 394665, 252809, [{"المالك7": 606637}, [591879, 688066, 673938], ["note tenant tower", 363597, "المساحة budget note المساحة"], [96653, 59041]], 497.35]}
+44 values differ {"cell": "B44", "value": "836655"} WANT {"cell": "B44", "value": 836655}
+TOOLFREE {'values differ': 11, 'ok': 37} 67s
+== prefill
+prefill   9788 tokens in   5.08s ->   1925 tok/s
+prefill  36682 tokens in  21.79s ->   1683 tok/s
+prefill  73344 tokens in  68.81s ->   1066 tok/s
+prefill   9789 tokens in   4.87s ->   2012 tok/s
+prefill  36682 tokens in  16.67s ->   2201 tok/s
+prefill  73342 tokens in  33.69s ->   2177 tok/s
+== decode at depth
+context  30173: prefill  2188 tok/s, decode  39.5 tok/s over 400 tokens
+== quality
+QUALITY 17/17 passed
+== accuracy vs stock
+file                         tokens   top1 %        KL    |d lp|  ppl ref ppl cand
+ar-memo (left out)              953  100.00%   0.00000   0.00000    2.679    2.679
+en-apache-license.txt          2192  100.00%   0.00000   0.00000    1.025    1.025
+en-memo (left out)              907  100.00%   0.00000   0.00000    2.321    2.321
+en-tech-readme.txt             3567  100.00%   0.00000   0.00000    5.852    5.852
+ALL                            7619  100.00%   0.00000   0.00000    2.880    2.880
+== greedy vs stock
+Comparing ref-stock.json vs ref-stock.json:
+Prompt       | Agree     | Exact | First split (ref vs cand, top-2 margins)
+----------------------------------------------------------------------------------------------------
+en_legal     |  96/96    | True  | 100% match
+ar_finance   |  96/96    | True  | 100% match
+math         |  96/96    | True  | 100% match
+json         |  58/58    | True  | 100% match
+code         |  96/96    | True  | 100% match
+doc          |  96/96    | True  | 100% match
+== smoke
+--- arithmetic (low effort): 0.9s finish=stop out_tokens=12 -> 13.0 tok/s
+--- tool call: 1.7s finish=tool_calls out_tokens=53 -> 31.8 tok/s
+--- Arabic finance (high effort): 19.0s finish=stop out_tokens=637 -> 33.6 tok/s
+--- 4 users at once: total 121.3 tok/s, each ~31.6 tok/s

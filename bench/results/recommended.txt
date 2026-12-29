@@ -1,0 +1,74 @@
+== recommended  2026-12-29
+== decode
+prose        prompt=    31 out= 500 ttft=  0.33s decode=112.2 tok/s
+prose        prompt=    31 out= 500 ttft=  0.28s decode=113.0 tok/s
+prose        prompt=    31 out= 500 ttft=  0.28s decode= 98.2 tok/s
+prose        MEDIAN decode=112.2 tok/s over 3 runs (min 98.2, max 113.0)
+arabic       prompt=    41 out= 500 ttft=  0.35s decode=101.0 tok/s
+arabic       prompt=    41 out= 500 ttft=  0.31s decode=104.2 tok/s
+arabic       prompt=    41 out= 500 ttft=  0.33s decode=105.9 tok/s
+arabic       MEDIAN decode=104.2 tok/s over 3 runs (min 101.0, max 105.9)
+doc-extract  prompt=  3993 out= 500 ttft=  1.88s decode=129.7 tok/s
+doc-extract  prompt=  3993 out= 500 ttft=  0.45s decode=132.4 tok/s
+doc-extract  prompt=  3993 out= 500 ttft=  0.39s decode=127.1 tok/s
+doc-extract  MEDIAN decode=129.7 tok/s over 3 runs (min 127.1, max 132.4)
+doc-json     prompt=  4004 out= 500 ttft=  0.43s decode=130.3 tok/s
+doc-json     prompt=  4004 out= 500 ttft=  0.40s decode=130.2 tok/s
+doc-json     prompt=  4004 out= 500 ttft=  0.40s decode=117.5 tok/s
+doc-json     MEDIAN decode=130.2 tok/s over 3 runs (min 117.5, max 130.3)
+== new text
+en                    20 prompts   2352 rounds | tokens/round   2.54 [2.46, 2.62] | ms/round  25.64 [25.56, 25.73] | tok/s  99.15 [96.25, 102.01]
+en answer only         4 prompts    131 rounds | tokens/round   2.82 [2.49, 3.19] | ms/round  25.98 [25.42, 26.52] | tok/s 108.44 [97.88, 120.45]
+ar                    20 prompts   2447 rounds | tokens/round   2.44 [2.37, 2.53] | ms/round  25.38 [25.28, 25.49] | tok/s  96.29 [93.49, 99.43]
+ar answer only         5 prompts    190 rounds | tokens/round   2.44 [2.29, 2.59] | ms/round  24.59 [24.30, 24.92] | tok/s  99.11 [94.33, 104.01]
+all                   40 prompts   4799 rounds | tokens/round   2.49 [2.43, 2.55] | ms/round  25.51 [25.43, 25.59] | tok/s  97.70 [95.59, 99.77]
+== edits
+contract, one figure         357 tokens   221.5 tok/s  wrong words 0
+contract, one name           357 tokens   201.8 tok/s  wrong words 0
+contract, one clause out      57 tokens   217.3 tok/s  wrong words 0
+Arabic, one figure           203 tokens   222.0 tok/s  wrong words 0
+code, one rename             550 tokens   221.8 tok/s  wrong words 0
+new, letter                  398 tokens   159.3 tok/s
+new, Arabic memo             551 tokens   180.5 tok/s
+contract, one figure         356 tokens   222.2 tok/s  wrong words 0
+contract, one name           357 tokens   201.1 tok/s  wrong words 0
+contract, one clause out      57 tokens   216.7 tok/s  wrong words 0
+Arabic, one figure           205 tokens   223.3 tok/s  wrong words 0
+code, one rename             550 tokens   221.8 tok/s  wrong words 0
+new, letter                  321 tokens   178.5 tok/s
+new, Arabic memo             368 tokens   224.4 tok/s
+== tool calls
+TOOLFREE {'ok': 48} 32s
+== prefill
+prefill   9790 tokens in   2.51s ->   3894 tok/s
+prefill  36684 tokens in   8.60s ->   4264 tok/s
+prefill  73347 tokens in  17.03s ->   4306 tok/s
+prefill   9790 tokens in   2.43s ->   4036 tok/s
+prefill  36683 tokens in   8.50s ->   4314 tok/s
+prefill  73341 tokens in  17.02s ->   4308 tok/s
+== decode at depth
+context  30168: prefill  4235 tok/s, decode 106.4 tok/s over 400 tokens
+== quality
+QUALITY 17/17 passed
+== accuracy vs stock
+file                         tokens   top1 %        KL    |d lp|  ppl ref ppl cand
+ar-memo (left out)              953   98.53%   0.00154   0.03223    2.679    2.681
+en-apache-license.txt          2192  100.00%   0.00009   0.00045    1.025    1.025
+en-memo (left out)              907   98.90%   0.00142   0.02833    2.321    2.321
+en-tech-readme.txt             3567   96.83%   0.00296   0.04981    5.852    5.849
+ALL                            7619   98.20%   0.00177   0.03085    2.880    2.879
+== greedy vs stock
+Comparing ref-recommended.json vs ref-stock.json:
+Prompt       | Agree     | Exact | First split (ref vs cand, top-2 margins)
+----------------------------------------------------------------------------------------------------
+en_legal     |  59/96    | True  | idx 59: ' temporary'(-1.231, gap=0.370) vs ' doesn'(-1.321, gap=0.072); ref in cand top-2
+ar_finance   |  11/96    | True  | idx 11: ' revenue'(-0.683, gap=0.026) vs ' revenues'(-0.677, gap=0.040); ref in cand top-2
+math         |  23/96    | True  | idx 23: ' ='(-1.488, gap=0.129) vs ' '(-1.509, gap=0.033); ref in cand top-3
+json         |  58/58    | True  | 100% match
+code         |  22/96    | True  | idx 22: ' pairs'(-0.806, gap=0.048) vs ' using'(-0.894, gap=0.007); ref in cand top-2
+doc          |  42/96    | True  | idx 42: ' final'(-0.976, gap=0.063) vs ' exact'(-0.991, gap=0.056); ref in cand top-2
+== smoke
+--- arithmetic (low effort): 0.4s finish=stop out_tokens=12 -> 29.0 tok/s
+--- tool call: 0.8s finish=tool_calls out_tokens=53 -> 68.0 tok/s
+--- Arabic finance (high effort): 7.2s finish=stop out_tokens=633 -> 88.1 tok/s
+--- 4 users at once: total 195.6 tok/s, each ~55.0 tok/s
